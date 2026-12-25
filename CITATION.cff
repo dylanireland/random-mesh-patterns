@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Mesh patterns in random mesh patterns"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  Smith and Ulfarsson conjectured that the probability that a random mesh pattern of length n contains a given mesh pattern
+  with a shaded box tends to 0. This repository has a paper that disproves the conjecture, decides for every mesh pattern
+  whether the probability tends to 0, tends to 1 or stays in between, and gives the limits for one shaded box, and two
+  programs that check the statements in small cases. Not peer reviewed. The programs are under the MIT License. The paper and
+  the text are under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - mesh pattern
+  - permutation pattern
+  - random permutation
+  - second moment method
+  - poset
+  - shellability

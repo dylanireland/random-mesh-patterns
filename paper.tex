@@ -1,0 +1,600 @@
+% Mesh patterns in random mesh patterns. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Mesh patterns in random mesh patterns}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.3in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Mesh patterns in random mesh patterns]{Mesh patterns in random mesh patterns}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{05A05, 60C05, 06A07}
+\keywords{mesh pattern, permutation pattern, random permutation, second moment method, shellable interval}
+
+\begin{document}
+
+\begin{abstract}
+A mesh pattern is a permutation together with a set of shaded boxes in its diagram. Smith and Ulfarsson conjectured that
+for every mesh pattern $m$ with at least one shaded box the probability that a random mesh pattern of length $n$ contains
+$m$ tends to $0$. This is false for the pattern $21$ with its lower left box shaded: the probability is
+$\frac12-\frac1{2n}$. We determine all mesh patterns for which the statement is true. The criterion counts points and
+groups in a small graph that can be drawn by hand. In all other cases the probability stays away from $0$, and we decide
+when it tends to $1$. The conjecture is true for all patterns of length $k$ with more than $k^2/4$ shaded boxes, and this
+bound is sharp. For a single shaded box the limit is one of five numbers: $0$, $\frac12$, $0.711\dots$, $0.799\dots$ or $1$.
+We also give two answers to a question of the same authors on shellable intervals in the poset of mesh patterns. Almost all
+intervals with a top of length $n$ are Boolean lattices, because the bottom almost always has length $n$, too. But if the
+bottom is a fixed pattern without shaded boxes, then almost no interval is shellable.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Mesh patterns}
+
+Let $\sigma=\sigma_1\sigma_2\cdots\sigma_k$ be a permutation of $1,\dots,k$, written as a word. Its diagram consists of the
+points $(t,\sigma_t)$ in the square $[0,k+1]^2$. The vertical and horizontal lines through the points cut the square into
+$(k+1)^2$ boxes. The box $(i,j)$, where $0\le i,j\le k$, has the lower left corner $(i,j)$. A \emph{mesh pattern} of length
+$k$ is a pair $(\sigma,S)$, where $S$ is a set of boxes, which are called \emph{shaded}. Mesh patterns were introduced by
+Br\"and\'en and Claesson \cite{BC}.
+
+Let $\pi$ be a permutation of $1,\dots,n$. An \emph{occurrence} of $\sigma$ in $\pi$ consists of positions $x_1<\dots<x_k$
+and values $y_1<\dots<y_k$ such that $(x_t,y_{\sigma_t})$ is a point of $\pi$ for $t=1,\dots,k$. We put $x_0=y_0=0$ and
+$x_{k+1}=y_{k+1}=n+1$. For a box $(i,j)$ of $\sigma$ the \emph{area} $R(i,j)$ of the occurrence is the rectangle
+$[x_i,x_{i+1}]\times[y_j,y_{j+1}]$. It consists of the boxes $(a,b)$ of $\pi$ with $x_i\le a<x_{i+1}$ and
+$y_j\le b<y_{j+1}$. A mesh pattern $(\pi,P)$ \emph{contains} $(\sigma,S)$ if there is an occurrence of $\sigma$ in $\pi$
+such that for every $(i,j)\in S$ all boxes of $R(i,j)$ belong to $P$ and no point of $\pi$ lies in the interior of
+$R(i,j)$. We write $(\sigma,S)\le(\pi,P)$ for this relation of Tannock and Ulfarsson \cite{TU}. It is a partial order, and
+Smith and Ulfarsson \cite{SU} studied the poset of all mesh patterns.
+
+A \emph{random mesh pattern} of length $n$ is chosen uniformly from the $n!\,2^{(n+1)^2}$ mesh patterns of length $n$. So
+$\pi$ is a uniformly random permutation, every box is shaded with probability $\frac12$, and all these choices are
+independent. Let $p_n(m)$ be the probability that a random mesh pattern of length $n$ contains the mesh pattern $m$. If no
+box of $m$ is shaded, then $p_n(m)\to1$, as is well known. Smith and Ulfarsson proved that $p_n(m)\to0$ for the four
+patterns of length $1$ with one shaded box \cite[Lemma 3.8]{SU}, and they conjectured that shaded boxes always have this
+effect. (Numbers in \cite{SU} refer to the arXiv version. The journal version was not accessible to us.)
+
+\begin{conjecture}[Smith and Ulfarsson {\cite[Conjecture 3.10]{SU}}]\label{conj}
+If $m$ is a mesh pattern with at least one shaded box, then $p_n(m)\to0$ as $n\to\infty$.
+\end{conjecture}
+
+\subsection{A counterexample}
+
+\begin{theorem}\label{thm:counter}
+Let $m$ be the pattern $21$ in which only the box $(0,0)$ is shaded. Then $p_n(m)=\frac12-\frac1{2n}$ for all $n\ge1$.
+So Conjecture~\ref{conj} is false.
+\end{theorem}
+
+\begin{proof}
+The area $R(0,0)$ of every occurrence contains the box $(0,0)$ of $(\pi,P)$, so $m$ can only be contained if $(0,0)\in P$.
+Let $(0,0)\in P$. If $\pi_1\ne1$, then the point with position $1$ and the point with value $1$ form an occurrence of $21$,
+and its area $R(0,0)$ is the box $(0,0)$ alone. So $m$ is contained, see Figure~\ref{fig:counter}. If $\pi_1=1$, then the point
+$(1,1)$ belongs to no occurrence of $21$. So it lies in the interior of the area $R(0,0)$ of every occurrence, and $m$ is not
+contained. Hence $p_n(m)=\frac12(1-\frac1n)$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.43]
+  \begin{scope}[yshift=0.86cm]
+  \fill[black!22] (0,0) rectangle (1,1);
+  \foreach \x in {1,2} {\draw (\x,0)--(\x,3) (0,\x)--(3,\x);}
+  \foreach \x/\y in {1/2,2/1} {\fill (\x,\y) circle (4pt);}
+  \end{scope}
+  \begin{scope}[xshift=4cm]
+  \foreach \a/\b in {0/0,0/2,0/3,0/6,1/1,1/2,1/5,2/0,2/3,2/4,2/6,3/1,3/4,3/5,4/0,4/2,4/3,4/6,5/1,5/3,5/5,6/0,6/2,6/4,6/5}
+    {\fill[black!22] (\a,\b) rectangle ++(1,1);}
+  \foreach \x in {1,...,6} {\draw (\x,0)--(\x,7) (0,\x)--(7,\x);}
+  \foreach \x/\y in {1/4,2/2,3/6,4/1,5/5,6/3} {\fill (\x,\y) circle (4pt);}
+  \foreach \x/\y in {1/4,4/1} {\draw[thick] (\x,\y) circle (9pt);}
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: the mesh pattern $m$ of Theorem~\ref{thm:counter}. Right: a mesh pattern that contains it. The circled points
+form an occurrence, and its area $R(0,0)$ is a single box.}
+\label{fig:counter}
+\end{figure}
+
+\subsection{All patterns}
+
+Let $m=(\sigma,S)$ be a mesh pattern of length $k\ge1$. The box $(i,j)$ lies in \emph{column} $i$ and \emph{row} $j$. We
+call a column or a row \emph{marked} if it contains a shaded box. Write down the positions $1,2,\dots,k$ and put a bar
+between $i$ and $i+1$ whenever column $i$ is not marked. The bars separate the \emph{position groups}. The group of the
+position $1$ is \emph{tied} to the border if column $0$ is marked, and the group of the position $k$ is tied if column $k$ is
+marked. All other groups are \emph{free}. The rows cut the values $1,\dots,k$ into free and tied \emph{value groups} in the
+same way.
+
+Let $G(S)$ be the graph with all these groups as vertices and with one edge for every point of $\sigma$: the point
+$(t,\sigma_t)$ joins the group of the position $t$ with the group of the value $\sigma_t$. Two groups can be joined by
+several edges. The \emph{excess} of a component of $G(S)$ is the number of its points (edges) minus the number of its free
+groups. It is at least $-1$, because a connected graph with $v$ vertices has at least $v-1$ edges, and it is $-1$ exactly for
+the trees without tied groups. A marked column belongs to the component with the positions next to it, and a marked row to the
+component with the values next to it.
+
+The idea is this. In a random mesh pattern long rows of boxes are almost never completely shaded. So if column $i$ is
+marked, then $x_i$ and $x_{i+1}$ have to be close together. A free group can be in about $n$ places, a tied group is near
+the border, and every point costs a factor $1/n$. So one expects about $n^{-e}$ good places for a component of excess $e$.
+
+\begin{theorem}\label{thm:main}
+Let $m=(\sigma,S)$ be a mesh pattern of length $k\ge1$.
+
+\textup{(a)} If some component of $G(S)$ has positive excess, then $p_n(m)=O((\log n)^{2k}/n)$, so $p_n(m)\to0$.
+
+Now suppose that no component has positive excess. Remove from $S$ all boxes whose column or row belongs to a component of
+excess $-1$. Form the graph again for the boxes that are left, and repeat this until no box is removed any more.
+
+\textup{(b)} If some boxes are left, then $c\le p_n(m)\le C$ for all large $n$ with constants $0<c<C<1$.
+
+\textup{(c)} If no box is left, then $p_n(m)\to1$.
+\end{theorem}
+
+So Conjecture~\ref{conj} is true exactly for the patterns in (a). Often one does not need the graph.
+
+\begin{corollary}\label{cor:count}
+Let $m=(\sigma,S)$ be a mesh pattern of length $k$ with $r\ge1$ marked columns and $s\ge1$ marked rows. If $r+s>k$, then some
+component of $G(S)$ has positive excess, so $p_n(m)\to0$. In particular, this is true if $|S|>k^2/4$. Conversely, for every
+permutation $\sigma$ of length $k\ge2$ there is a set $S$ of $\lfloor k^2/4\rfloor$ boxes such that $p_n(\sigma,S)$ does not
+tend to $0$.
+\end{corollary}
+
+\begin{proof}
+If $r=k+1$, then all positions form one tied group, and $G(S)$ is connected. It has at most $k-1$ free value groups, because
+a row is marked. So the excess is positive. The same holds if $s=k+1$. If $r,s\le k$, then there are $k-r$ free position
+groups, since a marked column either joins two groups or ties a free group, and $k-s$ free value groups. So the sum of all
+excesses is $k-(k-r)-(k-s)=r+s-k$. If this is positive, then so is one of the excesses, and we use Theorem~\ref{thm:main}(a).
+The second statement follows from $|S|\le rs\le(r+s)^2/4$.
+
+For the last one let $S$ consist of all boxes in the columns $1,3,\dots,k-1$ and the rows $1,3,\dots,k-1$ if $k$ is even, and
+of all boxes in the columns $1,3,\dots,k-2$ and the rows $0,2,\dots,k-1$ if $k$ is odd. If $k$ is even, then all groups are
+free and have two elements, so all components are cycles. If $k$ is odd, the same is true except for the free group of the
+position $k$ and the tied group of the value $1$, which have one element and are the ends of a path. So all excesses are $0$.
+\end{proof}
+
+For $k=1$ this is \cite[Lemma 3.8]{SU}. If $k$ is large, then almost every mesh pattern of length $k$ has a shaded box in every
+column. So the conjecture is true for almost all $m$. The exceptions are rare for small $k$, too. They are $14$ of the $1022$ mesh
+patterns of length $2$ with a shaded box, all in case (b), then $256$ in case (b) and $32$ in case (c) of the $393210$ of length $3$,
+and $12896$ and $876$ of the $805306344$ of length $4$.
+
+\subsection{Examples}
+
+Let $\sigma=2413$. If $(1,1)$ and $(3,3)$ are shaded, then the groups are $12\,|\,34$ for the positions and for the values,
+all of them are free, and $G(S)$ is a cycle, see Figure~\ref{fig:graph}. The excess is $4-4=0$, no box is removed, and we are
+in case (b). If only $(1,1)$ is shaded, then the groups are $12\,|\,3\,|\,4$ for the positions and for the values. The points
+$1,2,3$ have $4$ free groups and the point $4$ has $2$, so both excesses are $-1$, the box is removed, and $p_n(m)\to1$. If $(1,1)$,
+$(2,2)$ and $(3,3)$ are shaded, then $3+3>4$ and $p_n(m)\to0$. So each box is harmless alone, but all three
+together are not.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.47,g/.style={draw,inner sep=4pt,font=\footnotesize},n/.style={font=\footnotesize}]
+  \foreach \a/\b in {1/1,3/3} {\fill[black!22] (\a,\b) rectangle ++(1,1);}
+  \foreach \x in {1,...,4} {\draw (\x,0)--(\x,5) (0,\x)--(5,\x);}
+  \foreach \x/\y in {1/2,2/4,3/1,4/3} {\fill (\x,\y) circle (4pt);}
+  \node[g] (p) at (10,4.2) {positions 1, 2};
+  \node[g] (q) at (17,4.2) {positions 3, 4};
+  \node[g] (u) at (10,0.8) {values 1, 2};
+  \node[g] (v) at (17,0.8) {values 3, 4};
+  \draw (p) -- node[n,left] {1} (u);
+  \draw (p) -- node[n,pos=0.25,above right] {2} (v);
+  \draw (q) -- node[n,pos=0.25,above left] {3} (u);
+  \draw (q) -- node[n,right] {4} (v);
+\end{tikzpicture}
+\caption{The pattern $2413$ with the shaded boxes $(1,1)$ and $(3,3)$, and its graph $G(S)$. The number at an edge is the
+position of the point.}
+\label{fig:graph}
+\end{figure}
+
+The repetition is necessary. Let $\sigma=13245$ and let $(0,4)$ and $(2,1)$ be shaded. One component has the points $1,2,3$ and
+three free groups, and the position $1$ is tied. The points $4$ and $5$ form a component of excess $-1$ with row $4$, so $(0,4)$ is
+removed. Now the position $1$ is free, the first component has excess $-1$, too, and $(2,1)$ is removed in the second round. So
+$p_n(m)\to1$.
+
+\subsection{One shaded box}
+
+In this case there is always a limit, and we know it, see Figure~\ref{fig:limits}.
+
+\begin{theorem}\label{thm:one}
+Let $m=(\sigma,\{(i,j)\})$ have length $k\ge1$, and let $\nu$ be the number of points of $\sigma$ on the lines that bound the
+box $(i,j)$, that is, with position $i$ or $i+1$ or with value $j$ or $j+1$. Then $p_n(m)$ converges.
+
+\textup{(i)} For a box in a corner the limit is $0$ if $\nu=1$ and $\frac12$ if $\nu=2$.
+
+\textup{(ii)} For the other boxes at the border it is $\beta=1-\prod_{a\ge1}(1-2^{-a})=0.71121\dots$ if $\nu=2$ and $1$ if
+$\nu=3$.
+
+\textup{(iii)} For all other boxes it is $\gamma=1-\exp\bigl(-\sum_{a\ge1}\frac1{2^a-1}\bigr)=0.79945\dots$ if $\nu=2$ and
+$1$ if $\nu\ge3$.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.85cm,y=0.58cm,font=\footnotesize]
+  \begin{scope}[yshift=0.58cm]
+  \draw (1,0)--(1,2) (0,1)--(2,1); \fill (1,1) circle (2.2pt);
+  \foreach \i/\j in {0/0,0/1,1/0,1/1} {\node at (\i+0.5,\j+0.5) {$0$};}
+  \end{scope}
+  \begin{scope}[xshift=2.9cm,yshift=0.29cm]
+  \foreach \x in {1,2} {\draw (\x,0)--(\x,3) (0,\x)--(3,\x); \fill (\x,\x) circle (2.2pt);}
+  \foreach \i/\j/\w in {0/0/0,1/0/\beta,2/0/\frac12,0/1/\beta,1/1/\gamma,2/1/\beta,0/2/\frac12,1/2/\beta,2/2/0}
+    {\node at (\i+0.5,\j+0.5) {$\w$};}
+  \end{scope}
+  \begin{scope}[xshift=6.65cm,yshift=0.29cm]
+  \foreach \x in {1,2} {\draw (\x,0)--(\x,3) (0,\x)--(3,\x); \fill (\x,3-\x) circle (2.2pt);}
+  \foreach \i/\j/\w in {0/0/\frac12,1/0/\beta,2/0/0,0/1/\beta,1/1/\gamma,2/1/\beta,0/2/0,1/2/\beta,2/2/\frac12}
+    {\node at (\i+0.5,\j+0.5) {$\w$};}
+  \end{scope}
+  \begin{scope}[xshift=10.4cm]
+  \foreach \x in {1,2,3} {\draw (\x,0)--(\x,4) (0,\x)--(4,\x);}
+  \foreach \x/\y in {1/1,2/3,3/2} {\fill (\x,\y) circle (2.2pt);}
+  \foreach \i/\j/\w in {0/0/0,1/0/\beta,2/0/1,3/0/\frac12,0/1/\beta,1/1/1,2/1/1,3/1/\beta,0/2/1,1/2/1,2/2/\gamma,3/2/\beta,
+    0/3/\frac12,1/3/\beta,2/3/\beta,3/3/\frac12} {\node at (\i+0.5,\j+0.5) {$\w$};}
+  \end{scope}
+\end{tikzpicture}
+\caption{The patterns $1$, $12$, $21$ and $132$. The number in a box is the limit of $p_n(m)$ if only this box is shaded.}
+\label{fig:limits}
+\end{figure}
+
+\subsection{Intervals}
+
+Let $[m,p]$ be the interval of all mesh patterns $q$ with $m\le q\le p$. Smith and Ulfarsson asked what
+proportion of the intervals is shellable \cite[Question 5.6]{SU}. The answer depends on the meaning of proportion.
+
+\begin{theorem}\label{thm:intervals}
+\textup{(a)} Consider all pairs $m\le p$ of mesh patterns such that $p$ has length $n$. The proportion of the pairs in which $m$
+has length $n$, too, is $1-O(n(5/9)^n)$. For these pairs $[m,p]$ is a Boolean lattice, so it is shellable and its M\"obius
+function is $\pm1$.
+
+\textup{(b)} Let $m$ be a mesh pattern without shaded boxes at the border such that $p_n(m)\to1$, for example any mesh pattern
+without shaded boxes. Then the probability that a random mesh pattern $p$ of length $n$ contains $m$ and that $[m,p]$ is not
+shellable tends to $1$.
+\end{theorem}
+
+Part (a) answers the question if all intervals with a top of length $n$ count the same, but for a trivial reason: almost
+always $m$ and $p$ are the same permutation with different shadings, and \cite[Lemma 3.1]{SU} describes these intervals. The
+question was motivated by a theorem of McNamara and Steingr\'imsson \cite[Section 4]{MS}: almost all intervals in the poset
+of permutations are not shellable. There the bottom is fixed and the top is random. In this sense part (b) gives the opposite
+answer for many patterns $m$. For the others the question remains open.
+
+\subsection{Related results}
+
+Govc and Smith \cite{GS} studied the probability that a random permutation contains a given mesh pattern, that is, the case in
+which all boxes of the large pattern are shaded. They found limits strictly between $0$ and $1$, for example $\frac12$ and $1/k!$.
+Conjecture~\ref{conj} is not treated there. We use first and second moments, as for small subgraphs of random graphs
+\cite[Chapter 3]{JLR}, but in Theorem~\ref{thm:main}(c) with gaps of many orders of magnitude. For the poset of graphs under
+induced subgraphs, a companion paper \cite{I} shows that almost all intervals are Boolean lattices, too.
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+In this section $m=(\sigma,S)$ is a mesh pattern of length $k\ge1$. The \emph{size} of column $i$ in an occurrence is
+$x_{i+1}-x_i$, and the size of row $j$ is $y_{j+1}-y_j$. A group contains the point $(t,\sigma_t)$, or the point $t$ for short,
+if it contains the position $t$ or the value $\sigma_t$. For a set $T$ of points of $\sigma$ let $f_S(T)$ be the number of free
+groups of $G(S)$ that contain a point of $T$.
+
+\begin{lemma}\label{lem:hall}
+Suppose that no component of $G(S)$ has positive excess.
+
+\textup{(i)} For every set $T$ of points $|T|\le f_S(T)$, and $|T|<f_S(T)$ if $T$ meets a component of excess $-1$.
+
+\textup{(ii)} If $S'\subseteq S$, then no component of $G(S')$ has positive excess.
+\end{lemma}
+
+\begin{proof}
+(i) Let $X$ be a component that contains points of $T$. Start with these points and add the other points of $X$ one by one,
+such that every new point has a group in common with an earlier one. Each step adds one point and at most one free group. So
+the number of points minus the number of free groups that contain them does not decrease, and at the end it is the excess of
+$X$. Now take the sum over all these components.
+
+(ii) Every group of $G(S)$ is a union of groups of $G(S')$, and it is tied if one of them is tied. So
+$f_S(T)\le f_{S'}(T)$ for every $T$. If $T$ is the set of points of a component of $G(S')$, then its excess is
+$|T|-f_{S'}(T)\le|T|-f_S(T)\le0$.
+\end{proof}
+
+\subsection{Part (a)}
+
+Let $z=3\log_2(n+1)$. The probability that at least $z$ consecutive boxes of a row or a column of $(\pi,P)$ are all shaded is
+at most $2(n+1)^2\,2^{-z}=2/(n+1)$. Suppose that this does not happen and that $(\pi,P)$ contains $m$. If column $i$ is
+marked, then $(i,j)\in S$ for some $j$, and $R(i,j)$ contains $x_{i+1}-x_i$ consecutive boxes of a row. So the sizes of all
+marked columns are less than $z$, and the same is true for the marked rows. If all columns are marked, then the sum of their
+sizes, $n+1$, is less than $(k+1)z$. This is impossible for large $n$. The same holds for rows. So let at least one column and
+one row be not marked. Then no group is tied at both ends.
+
+Let $X$ be a component with $e$ points and $f<e$ free groups. There are at most $n$ possibilities for the first element of a
+free group and at most $z$ for the size of every marked column or row inside a group, and in tied groups we count from the
+border. So there are at most $n^fz^{2e}$ choices for the places of the points of $X$, and for each of them the points belong
+to $\pi$ with probability $(n-e)!/n!$. Hence
+\[
+  p_n(m)\le\frac2{n+1}+n^fz^{2e}\,\frac{(n-e)!}{n!}=O\Bigl(\frac{(\log n)^{2k}}n\Bigr).
+\]
+
+\subsection{The upper bound in (b)}
+
+A mesh pattern that contains $(\sigma,S)$ also contains $(\sigma,S^*)$, where $S^*$ is the set of the boxes that are left. So
+we can assume that $S=S^*$, and then all marked columns and rows belong to components of excess $0$. Let $e$ be the number of
+points in these components. This is also the number of their free groups. The \emph{trace} of an occurrence consists of the
+places of these $e$ points. It determines the areas $R(i,j)$ with $(i,j)\in S$. Let $d_i$ be the size of a marked column $i$ and
+$d'_j$ the size of a marked row $j$. The number of boxes in these areas is
+\[
+  w=\sum_{(i,j)\in S}d_id'_j\ge\frac12\sum_{(i,j)\in S}(d_i+d'_j)\ge\frac12\Bigl(\sum_id_i+\sum_jd'_j\Bigr),
+\]
+where the last two sums run over the marked columns and rows. For given sizes there are at most $n^e$ traces, one place for
+every free group, and the points of a trace belong to $\pi$ with probability $(n-e)!/n!\le2^en^{-e}$ if $n\ge2e$. Let
+$M=\sum2^{-w}$, where the sum runs over all traces whose points belong to $\pi$. By Corollary~\ref{cor:count} there are at most $k$
+marked columns and rows. So
+\[
+  \EE M\le2^e\Bigl(\sum_{d\ge1}2^{-d/2}\Bigr)^k=:C_0 .
+\]
+Fix $\pi$. For a trace whose points belong to $\pi$, its $w\ge1$ boxes are not all shaded with probability
+$1-2^{-w}\ge4^{-2^{-w}}$, because $1-u\ge4^{-u}$ for $0\le u\le\frac12$. These events are decreasing in $P$. By the inequality of
+Harris \cite{H} the probability that all of them happen is at least the product of their probabilities, which is at least
+$4^{-M}$. If they all happen, then $m$ is not contained. With Jensen's inequality we get
+$1-p_n(m)\ge\EE4^{-M}\ge4^{-\EE M}\ge4^{-C_0}$.
+
+\subsection{Random placements}
+
+For the lower bound in (b) and for (c) we use second moments. From now on no component of $G(S)$ has positive excess. By
+Corollary~\ref{cor:count} some column and some row are not marked. Let $S=S_0\supset S_1\supset\dots\supset S_l$ be the sets of
+boxes that appear in the procedure of Theorem~\ref{thm:main}, where $S_l$ is the last one. By Lemma~\ref{lem:hall}(ii) all
+excesses in the graphs $G(S_q)$ are $0$ or $-1$. We call the groups of $G(S_q)$ \emph{$q$-groups}. The \emph{level} of a marked
+column or row is the largest $q$ such that $S_q$ contains a box in it. Let $M_0\ge M_1\ge\dots\ge M_l$ be positive integers,
+to be chosen later. Constants in $O(\dots)$ may depend on $m$ and on the $M_q$.
+
+A \emph{placement} $h$ consists of a size in $\{1,\dots,M_q\}$ for every marked column and row of level $q$, and of a place for
+the first element of every free group of $G(S)$. For the $u$-th of $A$ position groups, counted from the left, this place has to be
+between $\frac{un}{A+1}$ and $\frac{(u+1/2)n}{A+1}$, and similarly for value groups. This determines positions $x_1,\dots,x_k$
+and values $y_1,\dots,y_k$: inside a group they are given by the sizes, and in a tied group we count from the border. If $n$ is
+large, then $x_1<\dots<x_k$ and $y_1<\dots<y_k$. Let $H$ be the set of all placements, and let $R_h$ be the union of the areas
+$R_h(i,j)$ of $h$ with $(i,j)\in S$. Let $A_h$ be the event that all points $(x_t,y_{\sigma_t})$ belong to $\pi$, that no point of
+$\pi$ lies in the interior of one of these areas, and that all boxes of $R_h$ are shaded. If $A_h$ happens, then $m$ is contained.
+The $k$ points belong to $\pi$ with probability $(n-k)!/n!$, and then a point lies in one of boundedly many other places with
+probability $O(\frac1n)$. So $\PP(A_h)=(1+O(\frac1n))\,n^{-k}\,2^{-|R_h|}$, and
+\[
+  N=\sum_{h\in H}2^{|R_h|}\,\mathbf 1_{A_h}\qquad\text{has the mean}\qquad \EE N=\bigl(1+O(\tfrac1n)\bigr)|H|n^{-k}.
+\]
+For two placements $h,h'$ let $U$ be the set of the points $t$ of $\sigma$ such that $(x_t,y_{\sigma_t})$ in $h$ is also a
+point of $h'$. The event $A_h\cap A_{h'}$ needs $2k-|U|$ points of $\pi$ and $|R_h\cup R_{h'}|$ shaded boxes. So
+\begin{equation}\label{eq:ratio}
+  \frac{\EE N^2}{(\EE N)^2}\le\bigl(1+O(\tfrac1n)\bigr)\,\EE\bigl(n^{|U|}\,2^{|R_h\cap R_{h'}|}\bigr),
+\end{equation}
+where on the right $h$ and $h'$ are chosen from $H$ independently and uniformly at random. So all sizes and all places of first
+elements are independent and uniformly distributed.
+
+The \emph{span} of a $q$-group in a placement is the smallest interval that contains its positions (or values), and also the
+border if the group is tied in $G(S_q)$. Its length is at most $kM_q$, because the columns (rows) inside it have level at least
+$q$. A free $q$-group is \emph{hit} by $h'$ in $h$ if its span in $h$ meets the span in $h'$ of some $q$-group of the same kind
+(positions or values).
+
+\begin{lemma}\label{lem:hit}
+Let $V$ be a set of free $q$-groups, and $a(V)$ the number of free groups of $G(S)$ that contain one of them. For
+fixed $h'$, random $h$ and large $n$ the probability that all members of $V$ are hit is at most
+\[
+  \Bigl(\frac{CM_q}n\Bigr)^{a(V)}\Bigl(\frac{CM_q}{M_{q-1}}\Bigr)^{|V|-a(V)},
+\]
+where $C$ depends only on $k$. If $q=0$, then $a(V)=|V|$, and there is no second factor.
+\end{lemma}
+
+\begin{proof}
+There are at most $k$ spans of $q$-groups of one kind in $h'$, so a $q$-group with given sizes inside is hit in at most
+$3k^2M_q$ of its possible places. Let $E$ be a group of $G(S)$ that contains members of $V$ and is free or tied on the left. Go
+through these members from left to right. If $E$ is free, then the place of the first one is determined by the sizes and the
+first element of $E$, which has more than $n/(3k+3)$ possible places. For every other member $D$ the column just before
+$D$ is marked by $S$ but not by $S_q$, since otherwise $D$ would be larger or tied. So its level is less than $q$, and its size has
+at least $M_{q-1}$ possible values. It is independent of everything to the left, and together with this and the sizes inside
+$D$ it determines the place of $D$. If $E$ is tied on the right, go from right to left. No group is tied at both ends, and
+values are treated in the same way. Multiply all these probabilities.
+\end{proof}
+
+\begin{lemma}\label{lem:points}
+Let $V$ be the set of all free $q$-groups that are hit by $h'$ in $h$. Then $|U|\le a(V)$. If $V$ contains a group from a
+component of $G(S_q)$ of excess $-1$, then also $|U|\le|V|-1$.
+\end{lemma}
+
+\begin{proof}
+If $t\in U$, then the position group and the value group of $t$ in $G(S_q)$ are hit or tied. So every free $q$-group that
+contains a point of $U$ belongs to $V$. A free group of $G(S)$ that contains a point $t\in U$ contains a $q$-group with this
+point, which is also free. By Lemma~\ref{lem:hall}(i) $|U|\le f_S(U)\le a(V)$ and $|U|\le f_{S_q}(U)\le|V|$. If
+$|U|=|V|$, then all groups in $V$ contain points of $U$, and by Lemma~\ref{lem:hall}(i) no point of $U$ lies in a component of
+$G(S_q)$ of excess $-1$. So $V$ contains no group from such a component.
+\end{proof}
+
+\begin{lemma}\label{lem:boxes}
+Suppose that for every $p<q$ no free $p$-group from a component of $G(S_p)$ of excess $-1$ is hit, neither by $h'$ in $h$ nor by
+$h$ in $h'$. Then $|R_h\cap R_{h'}|\le k^2M_q^2$, and $R_h\cap R_{h'}$ is empty if $S_q$ is empty.
+\end{lemma}
+
+\begin{proof}
+Let $(a,b)$ be a box in $R_h(i,j)\cap R_{h'}(i',j')$, where $(i,j),(i',j')\in S$. If both boxes belong to $S_q$, then
+$(a,b)$ is one of the at most $|S|M_q^2$ boxes in the areas $R_h(i,j)$ with $(i,j)\in S_q$. Otherwise let $p<q$ be the
+largest index such that both belong to $S_p$. By symmetry we can assume that $(i,j)\notin S_{p+1}$ and that column $i$ belongs to a
+component of $G(S_p)$ of excess $-1$. Its $p$-group $D$ is free, so it contains the positions $i$ and $i+1$, and $a$ lies in
+the span of $D$ in $h$. In the same way $a$ lies in the span in $h'$ of the $p$-group that belongs to column $i'$. So
+$D$ is hit by $h'$ in $h$, a contradiction.
+\end{proof}
+
+\subsection{The lower bound in (b)}
+
+Let all $M_q$ be $1$, so $|R_h|=|S|$. We sum over the set $V$ of the free groups of $G(S)$ that are hit by $h'$ in $h$. By
+Lemmas~\ref{lem:hit} and~\ref{lem:points} for $q=0$, the right side of \eqref{eq:ratio} is at most
+$(1+O(\frac1n))\,2^{|S|}\sum_Vn^{|V|}(C/n)^{|V|}=O(1)$. By the inequality of Cauchy and Schwarz
+$p_n(m)\ge\PP(N>0)\ge(\EE N)^2/\EE N^2$, and this is larger than a positive constant.
+
+\subsection{Part (c)}
+
+Now $S_l=\emptyset$. For a pair $(h,h')$ let $q\le l$ be the smallest index such that a free $q$-group from a component of
+$G(S_q)$ of excess $-1$ is hit, by $h'$ in $h$ or by $h$ in $h'$. If there is no such $q$, then $R_h\cap R_{h'}$ is empty by
+Lemma~\ref{lem:boxes}. Also $U$ is empty, because all components of $G(S_l)=G(\emptyset)$ consist of one point and two free
+groups, and the groups of a point in $U$ would be hit. So these pairs contribute at most $1$ to the expectation in
+\eqref{eq:ratio}. For the pairs with a given $q$ we use Lemma~\ref{lem:boxes} for the boxes and Lemmas~\ref{lem:hit}
+and~\ref{lem:points} for the set $V$ of the free $q$-groups that are hit. Their contribution is at most
+\[
+  2\cdot2^{k^2M_q^2}\sum_Vn^{\min(a(V),|V|-1)}\Bigl(\frac{CM_q}n\Bigr)^{a(V)}\Bigl(\frac{CM_q}{M_{q-1}}\Bigr)^{|V|-a(V)},
+\]
+where $V$ runs through the sets of free $q$-groups that contain a group from a component of excess $-1$, and the factor $2$ stands
+for $h'$ in $h$ and $h$ in $h'$. If $|V|=a(V)$, then the summand is at most
+$(CM_q)^{2k}/n$. If $|V|>a(V)$, then $q\ge1$ and the summand is at most $(CM_q)^{2k}/M_{q-1}$. So the contribution is at most
+$K_q/n$ for $q=0$ and at most $K_q(\frac1n+\frac1{M_{q-1}})$ for $q\ge1$, where $K_q$ depends only on $k$ and $M_q$.
+
+Let $\varepsilon>0$. Choose $M_l=1$ and then $M_{l-1},M_{l-2},\dots,M_0$ one after the other, such that $M_{q-1}\ge M_q$ and
+$K_q/M_{q-1}\le\varepsilon$. By \eqref{eq:ratio} the upper limit of $\EE N^2/(\EE N)^2$ is at most $1+l\varepsilon$. By Chebyshev's
+inequality $1-p_n(m)\le\PP(N=0)\le\EE N^2/(\EE N)^2-1$, so the upper limit of $1-p_n(m)$ is at most $l\varepsilon$. Here $l\le|S|$, and
+$\varepsilon$ was arbitrary. This completes the proof of Theorem~\ref{thm:main}.
+
+\section{Proof of Theorem~\ref{thm:one}}
+
+Only column $i$ and row $j$ are marked. For a corner box with $\nu=1$ the point on the two lines has two tied groups, so the
+excess is $1$. If $\nu=3$ for another box at the border, say in column $0$, then row $j$ belongs to a component with two points and
+three free groups. If $\nu\ge3$ for any other box, then no group is tied and the groups $\{i,i+1\}$ and $\{j,j+1\}$ have at most one
+point in common, so all excesses are $-1$. In these cases Theorem~\ref{thm:main} gives the limits $0$, $1$ and $1$.
+
+Let $\nu=2$. By symmetry we can assume that the box is $(0,0)$, or that it is $(0,j)$ with $1\le j\le k-1$ and $\sigma_1=j$, or that
+$1\le i,j\le k-1$, $\sigma_i=j$ and $\sigma_{i+1}=j+1$. A \emph{partial occurrence} consists of two points of $\pi$ for the two
+points on the lines, in the right order, such that all boxes of $R(i,j)$, which they determine, are shaded and no point of $\pi$ lies
+inside. If $m$ is contained, then there is a partial occurrence. For the other direction let $Q_M$ be the probability that there is
+a partial occurrence in which column $i$ and row $j$ have sizes at most $M$. We claim that $p_n(m)\ge Q_M-o(1)$ for fixed $M$.
+The expected number of these partial occurrences is bounded, because the excesses have the sum $0$. Let $\delta>0$. Those in which
+another gap between the two points or between a point and the border is smaller than $\delta n$ have expected number at most
+$C_M\delta$. In all others, each of the other $k-2$ points of $\sigma$ can be chosen in a given square whose side has order $n$. The
+number of points of $\pi$ in this square has a mean of order $n$ and a variance of at most this order. So the square is empty with
+probability $O(\frac1n)$, and the expected number of these partial occurrences that cannot be completed is $o(1)$. Let first
+$n\to\infty$ and then $\delta\to0$.
+
+(i) The box $(0,0)$ belongs to every area $R(0,0)$, so $p_n(m)\le\frac12$. If it is shaded and $\pi_1\ne1$, then the points with
+position $1$ and with value $1$ are a partial occurrence. So $Q_1\ge\frac12(1-\frac1n)$.
+
+(ii) Let $D_a$ be the event that the $a$ boxes $(0,\pi_a),\dots,(a-1,\pi_a)$ are shaded. A partial occurrence with $x_1=a$ needs
+$D_a$. For different $a$ these boxes are in different rows. So
+\[
+  p_n(m)\le\PP(D_1\cup\dots\cup D_n)=1-\prod_{a=1}^n(1-2^{-a})\le\beta .
+\]
+If $D_a$ happens and the value $\pi_a+1$ is to the right of the position $a$, then there is a partial occurrence with $x_1=a$ and
+$y_{j+1}=y_j+1$. For fixed $M$ this condition on $\pi$ holds for all $a\le M$ with probability $1-O(\frac1n)$. So
+$Q_M\ge1-\prod_{a\le M}(1-2^{-a})-O(\frac1n)$, and this is close to $\beta$ if $M$ and $n$ are large.
+
+(iii) This part follows the classical argument of Wolfowitz \cite{Wo} and Kaplansky \cite{Ka} (quoted from \cite{Br}) for
+neighboring elements of a random permutation with consecutive values, whose number has a Poisson distribution in the limit. We
+call two points $(x,y)$ and $(x+a,y+b)$ of $\pi$ with $a,b\ge1$ a \emph{good pair} if the $ab$ boxes between them are
+shaded. The expected number of good pairs with given $a$ and $b$ is $\frac{(n-a)(n-b)}{n(n-1)}2^{-ab}\le2^{-ab}$. Let $Z$ be the
+number of good pairs with $a,b\le M$, and $\lambda_M=\sum_{a,b\le M}2^{-ab}$. The factorial moment $\EE(Z(Z-1)\cdots(Z-r+1))$ is the
+expected number of $r$-tuples of different pairs of this kind. The tuples in which the intervals $[x,x+a]$ are disjoint and the
+intervals $[y,y+b]$ are disjoint contribute $\lambda_M^r+o(1)$. For any other tuple let $g$ be the number of components of the union
+of the intervals $[x,x+a]$ plus this number for the intervals $[y,y+b]$, and let $u$ be the number of different points. The graph
+with these $g$ components as vertices and the $u$ points as edges has a double edge for every pair. So each of its components has at
+least as many edges as vertices, and one that contains two different pairs has more. There is such a component, because two of the
+intervals meet. Hence $u>g$, and these tuples contribute $O(n^{g-u})=O(\frac1n)$. So all factorial moments tend to those of a Poisson
+variable, and $\PP(Z>0)\to1-e^{-\lambda_M}$.
+
+A good pair without points inside is a partial occurrence, and good pairs with $a,b\le M$ and with points inside have expected
+number $O(\frac1n)$. So $Q_M\to1-e^{-\lambda_M}$. And $p_n(m)$ is at most $Q_M$ plus the sum of all $2^{-ab}$ with $a>M$ or $b>M$. For
+$M\to\infty$ we get $p_n(m)\to1-e^{-\lambda}$ with $\lambda=\sum_{a,b\ge1}2^{-ab}=\sum_{a\ge1}\frac1{2^a-1}=1.60669\dots$, the
+Erd\H os-Borwein constant.\qed
+
+\section{Proof of Theorem~\ref{thm:intervals}}
+
+(a) If $m\le p$ have the same length, then $m=(\pi,S)$ and $p=(\pi,P)$ with $S\subseteq P$, and $[m,p]$ is the Boolean lattice of
+the sets between $S$ and $P$. There are $n!\,3^{(n+1)^2}$ such pairs. Now let $m$ have the length $n-d$ with $d\ge1$. Fix $\pi$ and the
+positions of an occurrence, and let $w_{ij}$ be the number of boxes in $R(i,j)$. There are at most $\prod_{i,j}(2^{w_{ij}}+1)$ pairs
+$(S,P)$, because only a completely shaded area leaves a choice for $S$. The factor is $3$ if $w_{ij}=1$, and at most
+$5^{w_{ij}/2}=3^{w_{ij}}(\sqrt5/3)^{w_{ij}}$ if $w_{ij}\ge2$. The $n-d+1$ columns of $m$ have sizes with the sum $n+1$. At most $n-d$
+of them have size $1$, so at least $d+1$ of the $n+1$ columns of $p$ belong to larger ones. There are $n!\binom nd$ choices of $\pi$
+and the positions. So the number of pairs in which $m$ is shorter than $p$ is at most
+\[
+  n!\,3^{(n+1)^2}\sum_{d\ge1}\binom nd\Bigl(\frac{\sqrt5}3\Bigr)^{(d+1)(n+1)}=n!\,3^{(n+1)^2}\cdot O\bigl(n(5/9)^n\bigr).
+\]
+
+(b) Let $m=(\sigma,S)$ have length $k$. If $k\le2$, then no box is shaded by Corollary~\ref{cor:count} and
+Theorem~\ref{thm:one}, and we replace $m$ by a longer pattern without shaded boxes that contains it. So let $k\ge3$. A permutation
+cannot be a direct sum and a skew sum of shorter permutations at the same time. By symmetry we can assume that $\sigma$ is not a
+direct sum, which means that no proper initial part of $\sigma$ consists of the smallest values. Let $m\oplus m$ be the mesh pattern
+that consists of two copies of $m$, the second one to the upper right of the first. Since no box at the border of $m$ is shaded,
+there are no other shaded boxes in $m\oplus m$. So its graph consists of two copies of $G(S)$, and $p_n(m\oplus m)\to1$ by
+Theorem~\ref{thm:main}. The interval $[m,m\oplus m]$ is strongly disconnected by \cite[Lemma 5.4]{SU}. This means that the open
+interval has at least two components with more than one element. (For $21$ without shaded boxes it has only two elements, so $k\ge3$
+is needed.) By \cite[Lemma 2.3 and Corollary 2.4]{SU} no interval that contains $m$ and $m\oplus m$ is shellable. So for almost all
+$p$ the interval $[m,p]$ is not shellable.\qed
+
+\section{Programs}
+
+The proofs do not use a computer. Two Python programs without common code, \file{verify.py} and \file{second\_check.py}, test the
+theorems in small cases: Theorem~\ref{thm:counter} from the definition, Theorem~\ref{thm:main} with two methods for all patterns of
+length at most $4$, Theorem~\ref{thm:one} with exact values and simulations, and Theorem~\ref{thm:intervals} with the numbers of pairs
+for small $n$ and with some intervals $[m,m\oplus m]$.
+
+\section{Questions}
+
+(1) Does $p_n(m)$ converge for every $m$ in case (b) of Theorem~\ref{thm:main}? Which numbers are limits?
+
+(2) If every box is shaded with a fixed probability $\rho$, $0<\rho<1$, then Theorem~\ref{thm:main} holds with the same proof, and
+the limit in Theorem~\ref{thm:counter} is $\rho$. For $\rho=1$ this is the question of Govc and Smith for random permutations, where long
+areas cost nothing. Is there a similar criterion? Even the existence of limits is not clear in general. Containment of a mesh
+pattern in a permutation can be expressed by a first-order sentence about two linear orders \cite[Proposition~9 in the arXiv
+version]{ABF}, and Foy and Woods \cite{FW} found a sentence of this kind whose probability does not converge (quoted from
+\cite{MSV}).
+
+(3) What proportion of the intervals $[m,p]$ is shellable for the other fixed $m$, or among all pairs $m\le p$ such that $p$ has
+length $n$ and $m$ is shorter than $p$?
+
+\section*{Acknowledgments}
+
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes full
+responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{ABF} M. Albert, M. Bouvel and V. F\'eray, Two first-order logics of permutations, \emph{J. Combin. Theory Ser. A} 171
+(2020), 105158. \href{https://arxiv.org/abs/1808.05459}{arXiv:1808.05459}.
+
+\bibitem{BC} P. Br\"and\'en and A. Claesson, Mesh patterns and the expansion of permutation statistics as sums of permutation
+patterns, \emph{Electron. J. Combin.} 18(2) (2011), Paper 5.
+
+\bibitem{Br} R. Brignall, A survey of simple permutations, in: \emph{Permutation Patterns}, Cambridge Univ. Press, 2010, 41-66.
+\href{https://arxiv.org/abs/0801.0963}{arXiv:0801.0963}.
+
+\bibitem{FW} J. Foy and A. R. Woods, Probabilities of sentences about two linear orderings, in: \emph{Feasible Mathematics
+(Ithaca, NY, 1989)}, Birkh\"auser, Boston, 1990, 181-193.
+
+\bibitem{GS} D. Govc and J. P. Smith, Asymptotic behaviour of the containment of certain mesh patterns, \emph{Discrete Math.} 345
+(2022), 112813. \href{https://arxiv.org/abs/2011.11382}{arXiv:2011.11382}.
+
+\bibitem{H} T. E. Harris, A lower bound for the critical probability in a certain percolation process, \emph{Proc. Cambridge
+Philos. Soc.} 56 (1960), 13-20.
+
+\bibitem{I} D. Ireland, Intervals in the poset of graphs, preprint, December 2026.
+
+\bibitem{JLR} S. Janson, T. {\L}uczak and A. Ruci\'nski, \emph{Random Graphs}, Wiley, New York, 2000.
+
+\bibitem{Ka} I. Kaplansky, The asymptotic distribution of runs of consecutive elements, \emph{Ann. Math. Statist.} 16 (1945),
+200-203.
+
+\bibitem{MS} P. R. W. McNamara and E. Steingr\'imsson, On the topology of the permutation pattern poset, \emph{J. Combin. Theory
+Ser. A} 134 (2015), 1-35. \href{https://arxiv.org/abs/1305.5569}{arXiv:1305.5569}.
+
+\bibitem{MSV} T. M\"uller, F. Skerman and T. W. Verstraaten, Logical limit laws for Mallows random permutations, \emph{Electron.
+J. Combin.} 32(4) (2025), Paper 4.67. \href{https://arxiv.org/abs/2302.10148}{arXiv:2302.10148}.
+
+\bibitem{SU} J. P. Smith and H. Ulfarsson, The poset of mesh patterns, \emph{Discrete Math.} 343 (2020), 111848.
+\href{https://arxiv.org/abs/1802.08672}{arXiv:1802.08672}.
+
+\bibitem{TU} M. Tannock and H. Ulfarsson, Equivalence classes of mesh patterns with a dominating pattern, \emph{Discrete Math.
+Theor. Comput. Sci.} 19(2) (2018), Paper 6.
+
+\bibitem{Wo} J. Wolfowitz, Note on runs of consecutive elements, \emph{Ann. Math. Statist.} 15 (1944), 97-98.
+
+\end{thebibliography}
+
+\end{document}
