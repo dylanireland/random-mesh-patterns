@@ -7,6 +7,7 @@ authors:
     given-names: Dylan
 version: 1.0.0
 date-released: 2026-12-24
+url: "https://hexagonmath.org/2612.07620"
 license: MIT
 abstract: >-
   Smith and Ulfarsson conjectured that the probability that a random mesh pattern of length n contains a given mesh pattern

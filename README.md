@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.07620](https://hexagonmath.org/2612.07620).
 
 In 2018 J. P. Smith and H. Ulfarsson [1] conjectured that a small picture of a certain kind, as soon as it has a shaded
 box, becomes rarer and rarer inside large random pictures of the same kind. The paper in this repository,
