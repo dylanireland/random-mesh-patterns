@@ -104,8 +104,8 @@ intervals.
 
     python3 second_check.py
 
-This takes less than ten seconds, shares no code with the first program and uses other methods. Both programs run on GitHub
-after every change. They cover only small cases. That the statements hold for all patterns rests on the proofs, which do not use
+This takes less than ten seconds, shares no code with the first program and uses other methods.
+They cover only small cases. That the statements hold for all patterns rests on the proofs, which do not use
 the programs. The file data.json has the exceptions with 2 and 3 points and the numbers of the first table above.
 
 ## What stays open
