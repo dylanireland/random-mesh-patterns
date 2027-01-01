@@ -85,6 +85,9 @@ is a fixed pattern without shaded boxes and the larger end is random, then almos
 - The conjecture and the question are from [1]. That paper proves the conjecture for the patterns with one point.
 - D. Govc and J. P. Smith [2] studied which mesh patterns occur in random permutations, where all boxes count as shaded. They
   found limits strictly between 0 and 1 for that question.
+- D. Bevan announced in a [talk of 2023](https://2023.permutationpatterns.com/p/bevan.pdf), on joint work with J. Smith, a rule
+  of the same kind for random permutations. It holds for small patterns in which every shaded box lies in a completely shaded
+  row or column, and it uses a graph that is closely related to the one in the paper.
 - P. R. W. McNamara and E. Steingrimsson [3] proved that almost no interval between permutations is shellable if the smaller
   end is fixed.
 - The way to the number 0.79945... in the table above, a count of pairs of points that are close together, goes back to
@@ -111,7 +114,7 @@ the programs. The file data.json has the exceptions with 2 and 3 points and the 
 ## What stays open
 
 Does the probability always converge in the cases in between, and which numbers can be limits? Is there a similar rule for random
-permutations? And what proportion of the intervals is shellable if the smaller end is any other fixed pattern?
+permutations and all small patterns? And what proportion of the intervals is shellable if the smaller end is any other fixed pattern?
 
 ## References
 

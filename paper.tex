@@ -69,7 +69,8 @@ $\pi$ is a uniformly random permutation, every box is shaded with probability $\
 independent. Let $p_n(m)$ be the probability that a random mesh pattern of length $n$ contains the mesh pattern $m$. If no
 box of $m$ is shaded, then $p_n(m)\to1$, as is well known. Smith and Ulfarsson proved that $p_n(m)\to0$ for the four
 patterns of length $1$ with one shaded box \cite[Lemma 3.8]{SU}, and they conjectured that shaded boxes always have this
-effect. (Numbers in \cite{SU} refer to the arXiv version. The journal version was not accessible to us.)
+effect. (Numbers in \cite{SU} refer to the arXiv version. The conjecture and Question 5.6 have the same numbers in the accepted
+manuscript of the journal version.)
 
 \begin{conjecture}[Smith and Ulfarsson {\cite[Conjecture 3.10]{SU}}]\label{conj}
 If $m$ is a mesh pattern with at least one shaded box, then $p_n(m)\to0$ as $n\to\infty$.
@@ -122,7 +123,7 @@ same way.
 
 Let $G(S)$ be the graph with all these groups as vertices and with one edge for every point of $\sigma$: the point
 $(t,\sigma_t)$ joins the group of the position $t$ with the group of the value $\sigma_t$. Two groups can be joined by
-several edges. The \emph{excess} of a component of $G(S)$ is the number of its points (edges) minus the number of its free
+several edges. (A similar graph was used before in \cite{Be}, see the end of this section.) The \emph{excess} of a component of $G(S)$ is the number of its points (edges) minus the number of its free
 groups. It is at least $-1$, because a connected graph with $v$ vertices has at least $v-1$ edges, and it is $-1$ exactly for
 the trees without tied groups. A marked column belongs to the component with the positions next to it, and a marked row to the
 component with the values next to it.
@@ -275,7 +276,19 @@ answer for many patterns $m$. For the others the question remains open.
 
 Govc and Smith \cite{GS} studied the probability that a random permutation contains a given mesh pattern, that is, the case in
 which all boxes of the large pattern are shaded. They found limits strictly between $0$ and $1$, for example $\frac12$ and $1/k!$.
-Conjecture~\ref{conj} is not treated there. We use first and second moments, as for small subgraphs of random graphs
+Conjecture~\ref{conj} is not treated there.
+
+After the first version of this paper we learned that Bevan \cite{Be}, in a talk of 2023 on joint work in progress with Smith,
+announced a criterion of the same kind for random permutations and \emph{bivincular} small patterns. These are the patterns in
+which every shaded box lies in a completely shaded row or column. Their \emph{anchor graph} has the points of the small pattern as
+vertices and one edge for every shaded row or column. The limit is $0$ if some component has more than one cycle, it is $1$ if
+there is no cycle and in a few other cases, and otherwise it lies strictly between $0$ and $1$. In particular it is $0$ if there
+are more shaded rows and columns than points. Our graph $G(S)$ is a dual description: if at least one column and one row are not
+marked, then the excess of a component is the number of its marked columns and rows minus the number of its points. So
+Theorem~\ref{thm:main} and the first statement of Corollary~\ref{cor:count} are the counterparts of these results for random mesh
+patterns and for small patterns with any set of shaded boxes.
+
+We use first and second moments, as for small subgraphs of random graphs
 \cite[Chapter 3]{JLR}, but in Theorem~\ref{thm:main}(c) with gaps of many orders of magnitude. For the poset of graphs under
 induced subgraphs, a companion paper \cite{I} shows that almost all intervals are Boolean lattices, too.
 
@@ -540,7 +553,8 @@ for small $n$ and with some intervals $[m,m\oplus m]$.
 
 (2) If every box is shaded with a fixed probability $\rho$, $0<\rho<1$, then Theorem~\ref{thm:main} holds with the same proof, and
 the limit in Theorem~\ref{thm:counter} is $\rho$. For $\rho=1$ this is the question of Govc and Smith for random permutations, where long
-areas cost nothing. Is there a similar criterion? Even the existence of limits is not clear in general. Containment of a mesh
+areas cost nothing. Is there a similar criterion? For bivincular patterns one was announced in \cite{Be}. Even the existence of
+limits is not clear in general. Containment of a mesh
 pattern in a permutation can be expressed by a first-order sentence about two linear orders \cite[Proposition~9 in the arXiv
 version]{ABF}, and Foy and Woods \cite{FW} found a sentence of this kind whose probability does not converge (quoted from
 \cite{MSV}).
@@ -558,6 +572,10 @@ responsibility for the contents.
 
 \bibitem{ABF} M. Albert, M. Bouvel and V. F\'eray, Two first-order logics of permutations, \emph{J. Combin. Theory Ser. A} 171
 (2020), 105158. \href{https://arxiv.org/abs/1808.05459}{arXiv:1808.05459}.
+
+\bibitem{Be} D. Bevan, Mesh patterns in random permutations, joint work with J. Smith, talk at the conference Permutation Patterns
+2023, Dijon, July 2023. Slides: \url{https://2023.permutationpatterns.com/p/bevan.pdf}. Abstract of a talk with the same title:
+\emph{Dagstuhl Reports} 13(3) (2023), 53.
 
 \bibitem{BC} P. Br\"and\'en and A. Claesson, Mesh patterns and the expansion of permutation statistics as sums of permutation
 patterns, \emph{Electron. J. Combin.} 18(2) (2011), Paper 5.
